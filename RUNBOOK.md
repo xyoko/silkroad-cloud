@@ -85,6 +85,7 @@ grep hardening_index evidence/audit-*/lynis-summary.txt   # before vs after
 ```
 From a teammate's laptop on the phone hotspot: `sudo nmap -sV -p- -T4 <laptop IP>`.
 Expect 22, 80 and 443. Docker opens 80/443 itself and skips UFW (audit finding).
+SSH test: `ssh -i ~/.ssh/id_ed25519_edu eduadmin@localhost` asks for the authenticator code; a password login is refused.
 
 ## 8. Failure and recovery test
 ```bash

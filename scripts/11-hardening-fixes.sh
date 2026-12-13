@@ -52,8 +52,8 @@ ufw limit 22/tcp >/dev/null
 ufw --force delete allow 22/tcp >/dev/null 2>&1 || true
 ufw logging low >/dev/null
 log "FIX UFW: 22/tcp rate-limited, logging low"
-# Optional (decide as a team): web ports are bound to 10.20.0.10 only, so 80/443 on the
-# LAN have no listener. Remove the LAN rules to match reality:
+# Keep 80/443: the proxy publishes them on all interfaces so phones on the hotspot can
+# reach the portal. Only remove them if the portal must be reachable from this laptop only:
 #   sudo ufw delete allow 80/tcp && sudo ufw delete allow 443/tcp
 
 # 6) Audit daemon (ACCT-9628) and default umask 027 (AUTH-9328)

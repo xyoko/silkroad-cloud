@@ -7,7 +7,7 @@ It runs natively on an Ubuntu laptop. Follow `RUNBOOK.md`; every script is idemp
 |---|---|---|
 | `00-preflight.sh` | 4/5 | Read-only baseline evidence |
 | `01-network-dns.sh` | 4 | Static IP 10.20.0.10 (dummy `edu0`), dnsmasq for `silkroad-edu.internal` |
-| `01b-identity-access.sh` | 4/5 | **To be written by the team**: groups, users, SSH keys, MFA, password policy, UFW |
+| `01b-identity-access.sh` | 4/5 | Groups and users, SSH keys only, MFA (TOTP) for SSH, password policy, UFW firewall |
 | `02-storage.sh` | 4 | 2 GB loop-backed ext4 at `/srv/edu/media`, setgid + ACLs |
 | `03-tls.sh` | 5 | Lab CA + ECDSA certificate for `portal.silkroad-edu.internal` |
 | `04-deploy.sh` + `compose/` | 4/5/6 | Nginx (non-root, TLS, rate limits) → Python portal (login, sign-up, student/staff/admin roles, uploads, admin panel, audit log) → PostgreSQL (internal network) |
